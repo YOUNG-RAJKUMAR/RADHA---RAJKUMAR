@@ -142,31 +142,6 @@
     <div class="emoji-row">🌹 💫 🌙 💞 🌹</div>
     <div class="letter-sig">— Rajkumar 💕</div>
   </div>
-  <button class="ghost-btn" onclick="showSection('s3')">Imagine Our Days ➜</button>
-</div>
-
-<!-- S3 -->
-<div id="s3" class="section">
-  <div class="scene-title">Our Someday, Starting Today</div>
-  <div class="scene-sub">✦ Three moments I already live in my heart ✦</div>
-  <div class="scenes">
-    <div class="scene">
-      <h3>🌧️ THE RAIN WALK</h3>
-      <p>It starts raining and you laugh and say we should run. I take your hand instead, and we walk slowly.
-      You look at me, hair wet, eyes sparkling, and I forget the sky exists. <b>"Let it pour,"</b> I whisper.
-      <b>"I'm already home."</b></p>
-    </div>
-    <div class="scene">
-      <h3>🌅 THE SUNRISE TEA</h3>
-      <p>The first light touches the window. You are still half asleep, wrapped in my favourite blanket, and I bring you tea
-      the way you like it. You tell me I spoil you. I tell you <b>"This is only the beginning of what I'll do for that smile."</b></p>
-    </div>
-    <div class="scene">
-      <h3>✨ THE STARGAZING NIGHT</h3>
-      <p>We lie on the rooftop, a thousand stars above us, and you ask which one is mine. I turn toward you and say,
-      <b>"None of them. They're just borrowing their light from you."</b> Your head rests on my shoulder, and the night holds its breath.</p>
-    </div>
-  </div>
   <button class="ghost-btn" onclick="showSection('s4')">I Have One Question ➜</button>
 </div>
 
@@ -224,7 +199,22 @@
     btn.style.transform = `translate(${(Math.random()-.5)*2*max}px, ${(Math.random()-.5)*2*max}px)`;
   }
 
+  function notifyRajkumar() {
+    // Sends an email to Rajkumar through FormSubmit (free service, no server needed)
+    fetch('https://formsubmit.co/ajax/realrajkumarbitalu@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: '💕 RADHA SAID YES! 💕',
+        message: 'Rajkumar, Radha just clicked YES on your proposal page! Time: ' + new Date().toLocaleString(),
+        _template: 'box',
+        _captcha: 'false'
+      })
+    }).catch(() => {});
+  }
+
   function handleYes() {
+    notifyRajkumar();
     showSection('s5');
     const emojis = ['🎊','✨','💕','🌹','⭐','💫','🎉','🌸','💖'];
     const fc = document.getElementById('fireworkContainer');
